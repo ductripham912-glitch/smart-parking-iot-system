@@ -16,6 +16,20 @@ An **end-to-end distributed IoT Smart Parking System** integrating multi-microco
 
 ---
 
+## ⚡ Electrical Schematic (KiCad)
+
+![Smart Parking KiCad Electrical Schematic](assets/schematic_system.jpg)
+
+Designed in **KiCad (`Schematic_System.kicad_sch`, Rev 5)**, the hardware schematic is organized into four functional blocks:
+1. **Entrance Gate (`ESP32 1`):** Connects `RFID-RC522` over hardware SPI (`D18, D19, D23, D5, D4`), barrier `Motor_Servo` (`D13`), dual IR sensors (`SENSOR_3` on `D33`, `SENSOR_4` on `D32`), `Buzzer In` (`D14`), and manual override `Button` (`D27`).
+2. **Exit Gate (`ESP32 2`):** Connects `RFID-RC522` over SPI, exit `Motor_Servo M2` (`D13`), dual IR sensors (`SENSOR_1` on `D32`, `SENSOR_2` on `D33`), `Buzzer OUT`, and a `0.96" OLED` display.
+3. **Parking Lot / Website Management (`ESP32 3`):** Monitors 4 parking bays via IR sensors (`SENSOR_5`–`SENSOR_8` on `D32, D33, D25, D26`) and interfaces with the `LCD 1602 I2C` (`D21` SDA, `D22` SCL).
+4. **Power Regulation (`POWER`):** Dual buck-converter architecture stepping down `+12V` input via **XY-3606** (`+5V` rail for servos and ESP32 `VIN`) and **LM2596S** (`+3.3V` rail for IR sensors, RFID readers, and displays) with a shared ground plane.
+
+> **Firmware Evolution Note:** In the latest **UART2 Update** firmware, the `LCD 1602` was moved to `gate_in` (I2C) and `gate_out` uses an **I2C** OLED (`SDA=21, SCL=22`) to avoid sharing SPI lines with `RC522`, allowing the `lot` node (`ESP32 3`) to run purely offline and stream bay states over UART2 (`9600 baud`). See the exact firmware pinout tables below.
+
+---
+
 ## 🌟 Key Engineering Highlights
 
 ### 1. 3-Node Distributed Multi-MCU Architecture
@@ -105,7 +119,8 @@ An **end-to-end distributed IoT Smart Parking System** integrating multi-microco
 ```
 smart-parking-iot-system/
 ├── assets/
-│   └── architecture_layout.jpg      # System architecture & 50x50 cm mockup layout
+│   ├── architecture_layout.jpg      # System architecture & 50x50 cm mockup layout
+│   └── schematic_system.jpg         # KiCad electrical schematic diagram (Rev 5)
 ├── Smart_Parking_ESP32_Web/         # ESP32 PlatformIO Firmware Project
 │   ├── include/
 │   │   ├── secrets.example.h        # Template configuration for WiFi & Firebase

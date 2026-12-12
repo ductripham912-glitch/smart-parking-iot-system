@@ -26,6 +26,8 @@ Web/Security_admin.txt
 .history/
 **/.history/
 *.kicad_prl
+*.lck
+**/*~.lck
 
 # ==========================================
 # Unrelated or redundant local files
