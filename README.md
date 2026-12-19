@@ -66,10 +66,9 @@ Designed in **KiCad (`Schematic_System.kicad_sch`, Rev 5)**, the hardware schema
 
 ## 🎥 Demonstration Video
 
-<!-- You can replace the link below with your YouTube link or GitHub video upload -->
-[![Smart Parking Demonstration Video](https://img.shields.io/badge/Demo%20Video-Watch%20on%20YouTube-red?style=for-the-badge&logo=youtube)](https://www.youtube.com/)
+[![Smart Parking System Demonstration](https://img.youtube.com/vi/uvRv75oaBbY/hqdefault.jpg)](https://youtu.be/uvRv75oaBbY)
 
-> 💡 **Tip:** To embed an MP4 directly on GitHub, edit this README on GitHub, drag & drop your video file into the markdown editor, and GitHub will auto-generate an embedded player tag!
+[![Watch on YouTube](https://img.shields.io/badge/Demo%20Video-Watch%20on%20YouTube-red?style=for-the-badge&logo=youtube)](https://youtu.be/uvRv75oaBbY)
 
 ---
 
